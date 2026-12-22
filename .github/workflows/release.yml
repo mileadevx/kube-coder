@@ -47,7 +47,7 @@ permissions:
 jobs:
   publish-sign:
     name: Publish & sign (GHCR)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       packages: write   # push image to GHCR

@@ -21,7 +21,7 @@ permissions:
 jobs:
   helm-lint:
     name: Helm Lint & Template
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -86,7 +86,7 @@ jobs:
 
   helm-test:
     name: Helm Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -107,7 +107,7 @@ jobs:
 
   python-tests:
     name: Server.py Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -135,7 +135,7 @@ jobs:
 
   shell-tests:
     name: Shell Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -186,7 +186,7 @@ jobs:
 
   keeper-tests:
     name: Keeper Go Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -219,7 +219,7 @@ jobs:
 
   web-tests:
     name: Dashboard SPA Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -244,7 +244,7 @@ jobs:
   # its tests never ran in CI (the SCA gate above already covers both SPAs).
   controller-web-tests:
     name: Controller SPA Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -270,7 +270,7 @@ jobs:
   # in CI (the SCA gate above only audits its dependency tree). npm, not yarn.
   mobile-tests:
     name: Mobile App Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -304,7 +304,7 @@ jobs:
 
   docker-build:
     name: Docker Build Smoke Test
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -399,7 +399,7 @@ jobs:
 
   security-scan:
     name: Security Scanning
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: docker-build  # Wait for docker-build to complete
     permissions:
       contents: read          # checkout + trufflehog
